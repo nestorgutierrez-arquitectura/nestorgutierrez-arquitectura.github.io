@@ -1,0 +1,91 @@
+/* ===== Variables: cambia aquí los colores y se actualiza toda la página ===== */
+:root {
+  --azul: #1f3a5f;      /* color principal (títulos, menú) */
+  --gris: #f4f4f2;      /* fondo de secciones alternas */
+  --texto: #2b2b2b;     /* color del texto */
+}
+
+/* ===== Reglas generales ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }            /* desplazamiento suave al hacer clic en el menú */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--texto);
+  line-height: 1.6;
+}
+a { color: var(--azul); }
+
+/* ===== Menú superior (queda fijo al bajar) ===== */
+.menu {
+  position: sticky; top: 0;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 8%;
+  background: white;
+  border-bottom: 1px solid #ddd;
+  z-index: 10;
+}
+.logo { font-weight: bold; font-size: 1.3rem; text-decoration: none; }
+.menu nav a { margin-left: 24px; text-decoration: none; color: var(--texto); }
+.menu nav a:hover { color: var(--azul); }
+
+/* ===== Portada ===== */
+.portada {
+  min-height: 80vh;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center;
+  padding: 0 8%;
+  background: var(--azul);
+  color: white;
+}
+.portada h1 { font-size: 2.6rem; }
+.subtitulo { margin: 12px 0 28px; opacity: 0.85; }
+.boton {
+  padding: 12px 28px;
+  border: 2px solid white;
+  color: white;
+  text-decoration: none;
+}
+.boton:hover { background: white; color: var(--azul); }
+
+/* ===== Secciones ===== */
+.seccion { padding: 80px 8%; }
+.seccion:nth-of-type(even) { background: var(--gris); }   /* alterna el fondo */
+.seccion h2 { color: var(--azul); margin-bottom: 24px; font-size: 1.8rem; }
+
+/* Etiquetas de programas */
+.etiquetas { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.etiquetas li { border: 1px solid var(--azul); padding: 4px 14px; font-size: 0.9rem; }
+
+/* ===== Proyectos: grilla de tarjetas ===== */
+/* auto-fill + minmax: pone tantas columnas como quepan, cada una de mínimo 260px */
+.grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 28px;
+}
+.tarjeta { background: white; border: 1px solid #ddd; }
+.tarjeta h3, .tarjeta p { padding: 0 18px; }
+.tarjeta h3 { margin-top: 16px; }
+.tarjeta p:last-child { padding-bottom: 18px; }
+.imagen {
+  height: 180px;
+  background: #d9d9d6;
+  display: flex; align-items: center; justify-content: center;
+  color: #777; font-size: 0.9rem;
+}
+.dato { font-size: 0.85rem; color: #777; }
+
+/* ===== Experiencia: línea de tiempo ===== */
+.linea { border-left: 3px solid var(--azul); padding-left: 24px; }
+.item { margin-bottom: 28px; }
+.fecha { font-size: 0.85rem; color: #777; }
+
+/* ===== Contacto y pie ===== */
+.contacto { text-align: center; }
+footer { text-align: center; padding: 20px; font-size: 0.85rem; color: #777; }
+
+/* ===== Celular: pantallas menores a 700px ===== */
+@media (max-width: 700px) {
+  .menu nav a { margin-left: 12px; font-size: 0.9rem; }
+  .portada h1 { font-size: 1.8rem; }
+}
