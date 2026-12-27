@@ -1,3 +1,16 @@
+// ===== Pestañas de Formación =====
+// Cada botón .pestana guarda en data-panel el id del panel que debe mostrar.
+document.querySelectorAll('.pestana').forEach(function (boton) {
+  boton.addEventListener('click', function () {
+    // 1) quitar "activa" a todos los botones y ocultar todos los paneles
+    document.querySelectorAll('.pestana').forEach(function (b) { b.classList.remove('activa'); });
+    document.querySelectorAll('.panel').forEach(function (p) { p.hidden = true; });
+    // 2) activar el botón pulsado y mostrar su panel
+    boton.classList.add('activa');
+    document.getElementById(boton.dataset.panel).hidden = false;
+  });
+});
+
 // ===== Visor de imágenes (galería) =====
 // Cuando haces clic en una tarjeta, este código lee su atributo data-galeria,
 // guarda la lista de imágenes y muestra la primera en pantalla completa.

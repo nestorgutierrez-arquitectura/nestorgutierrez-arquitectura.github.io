@@ -4,21 +4,21 @@
   <!-- Configuración básica de la página -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nestor Gutierrez | Arquitectura y BIM</title>
-  <meta name="description" content="Portafolio de Nestor Daniel Gutierrez Ambulay, bachiller en Arquitectura: modelado BIM, expedientes técnicos y urbanismo.">
+  <title>Nestor Gutierrez | Arquitectura, BIM y Urbanismo</title>
+  <meta name="description" content="Portafolio de Nestor Daniel Gutierrez Ambulay, bachiller en Arquitectura: modelado BIM, expedientes técnicos, habilitaciones urbanas y catastro.">
   <!-- Conecta este archivo con la hoja de estilos (colores, tamaños, orden) -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <!-- ========== MENÚ SUPERIOR ========== -->
-  <!-- Cada enlace salta a la sección que tiene ese id (ej. #proyectos) -->
+  <!-- Cada enlace salta a la sección que tiene ese id (ej. #arquitecto) -->
   <header class="menu">
     <a href="#inicio" class="logo">NG</a>
     <nav>
-      <a href="#sobre-mi">Sobre mí</a>
-      <a href="#proyectos">Proyectos</a>
-      <a href="#experiencia">Experiencia</a>
+      <a href="#arquitecto">Arquitecto</a>
+      <a href="#urbanista">Urbanista</a>
+      <a href="#formacion">Formación</a>
       <a href="#contacto">Contacto</a>
     </nav>
   </header>
@@ -27,157 +27,317 @@
   <!-- La imagen de fondo se define en style.css (.portada) -->
   <section id="inicio" class="portada">
     <h1>Nestor Daniel Gutierrez Ambulay</h1>
-    <p class="subtitulo">Bachiller en Arquitectura · Modelado BIM · Expedientes técnicos</p>
-    <a href="#proyectos" class="boton">Ver proyectos</a>
+    <p class="subtitulo">Bachiller en Arquitectura · BIM y expedientes técnicos · Urbanismo y catastro</p>
+    <div class="botones">
+      <a href="#arquitecto" class="boton">Arquitecto</a>
+      <a href="#urbanista" class="boton">Urbanista</a>
+    </div>
   </section>
 
-  <!-- ========== 2. SOBRE MÍ ========== -->
+  <!-- ========== 2. SOBRE MÍ + CIFRAS ========== -->
   <section id="sobre-mi" class="seccion">
     <h2>Sobre mí</h2>
     <p>
-      Bachiller en Arquitectura con experiencia en modelado BIM (ArchiCAD y Revit) y desarrollo
-      planimétrico de expedientes técnicos de inversión pública, vivienda de interés social y
-      habilitaciones urbanas. Más de 3 años en proyectos de arquitectura, urbanismo y catastro.
+      Bachiller en Arquitectura con más de 3 años en proyectos de arquitectura, urbanismo y catastro.
+      Trabajo en modelado BIM (ArchiCAD y Revit) y desarrollo planimétrico de expedientes técnicos de
+      inversión pública, vivienda de interés social y habilitaciones urbanas, con un enfoque riguroso en el
+      control de calidad de la información gráfica. Estudio Ciencia de Datos e Inteligencia Artificial,
+      orientado a la automatización de procesos. Disponibilidad para trasladarme.
     </p>
-    <!-- Lista de programas: cada <li> es una etiqueta -->
-    <ul class="etiquetas">
-      <li>ArchiCAD</li>
-      <li>Revit</li>
-      <li>Dynamo</li>
-      <li>AutoCAD</li>
-      <li>Navisworks</li>
-      <li>Lumion</li>
-      <li>Twinmotion</li>
-      <li>ArcGIS</li>
-      <li>QGIS</li>
-    </ul>
+    <!-- Cifras destacadas: cada .cifra es un bloque con un número grande y su texto -->
+    <div class="cifras">
+      <div class="cifra"><strong>+3</strong><span>años en arquitectura, urbanismo y catastro</span></div>
+      <div class="cifra"><strong>2</strong><span>expedientes técnicos de inversión pública (Revit)</span></div>
+      <div class="cifra"><strong>20,160</strong><span>lotes urbanos levantados en campo</span></div>
+      <div class="cifra"><strong>3,200</strong><span>unidades catastrales con control de calidad</span></div>
+    </div>
   </section>
 
-  <!-- ========== 3. PROYECTOS ========== -->
+  <!-- ========== 3. ARQUITECTO ========== -->
   <!--
     Cada <article class="tarjeta"> es un proyecto.
-    - La primera <img> es la portada de la tarjeta.
-    - El atributo data-galeria lista TODAS las imágenes del proyecto, separadas por comas.
-      Al hacer clic en la tarjeta se abre el visor con esas imágenes (ver script.js).
-    Para agregar un proyecto: copia un bloque <article> completo, cambia textos e imágenes.
+    - La <img> es la portada de la tarjeta.
+    - data-galeria lista TODAS las imágenes del proyecto, separadas por comas.
+      Al hacer clic en la tarjeta se abre el visor (ver script.js).
+    Para agregar un proyecto: copia un bloque <article> completo y cambia textos e imágenes.
   -->
-  <section id="proyectos" class="seccion">
-    <h2>Proyectos</h2>
-    <div class="grilla">
+  <section id="arquitecto" class="seccion">
+    <p class="etiqueta-seccion">Perfil 1</p>
+    <h2>Arquitecto</h2>
+    <p class="intro">Modelado BIM de arquitectura, expedientes técnicos, diseño arquitectónico y visualización.</p>
+    <ul class="etiquetas">
+      <li>ArchiCAD</li><li>Revit</li><li>Dynamo</li><li>AutoCAD</li><li>Navisworks</li>
+      <li>SketchUp</li><li>Lumion</li><li>Twinmotion</li><li>Photoshop</li>
+    </ul>
 
+    <!-- 3.1 BIM y expedientes técnicos -->
+    <h3 class="grupo">BIM y expedientes técnicos</h3>
+    <div class="grilla">
       <article class="tarjeta" data-galeria="img/ayabaca-1.jpg,img/ayabaca-2.jpg,img/ayabaca-3.jpg,img/ayabaca-4.jpg">
         <img src="img/ayabaca-1.jpg" alt="Render del Mercado Municipal de Ayabaca" loading="lazy">
-        <h3>Mercado Municipal de Ayabaca</h3>
-        <p class="dato">Comercio · Piura · Revit</p>
-        <p>Modelado BIM, desarrollo planimétrico y modelado 3D para la reformulación del expediente técnico (CUI 2482381).</p>
+        <h4>Mercado Municipal de Ayabaca</h4>
+        <p class="dato">Comercio · Piura · Revit · CUI 2482381</p>
+        <p>Modelado BIM, desarrollo planimétrico y modelado 3D para la reformulación del expediente técnico.</p>
         <span class="ver">Ver 4 imágenes</span>
       </article>
-
       <article class="tarjeta" data-galeria="img/vis-1.jpg,img/vis-2.jpg,img/vis-3.jpg,img/vis-4.jpg">
         <img src="img/vis-1.jpg" alt="Render de módulo de vivienda de interés social" loading="lazy">
-        <h3>Módulos de vivienda de interés social</h3>
+        <h4>Módulos de vivienda de interés social</h4>
         <p class="dato">Vivienda · Techo Propio</p>
-        <p>Módulos de vivienda de interés social: distribución, modelado 3D y renders de fachada, planta e interiores.</p>
+        <p>Distribución, modelado 3D y renders de fachada, planta e interiores.</p>
         <span class="ver">Ver 4 imágenes</span>
       </article>
-
-      <article class="tarjeta" data-galeria="img/lotizacion-1.jpg,img/lotizacion-2.jpg,img/lotizacion-3.jpg,img/lotizacion-4.jpg,img/lotizacion-5.jpg">
-        <img src="img/lotizacion-1.jpg" alt="Render del ingreso a la lotización" loading="lazy">
-        <h3>Lotización Villa Palmeras</h3>
-        <p class="dato">Habilitación urbana</p>
-        <p>Propuesta de lotización: trazado de vías, áreas verdes, equipamiento y modelado 3D del conjunto.</p>
-        <span class="ver">Ver 5 imágenes</span>
+      <!-- Tarjeta sin imagen: proyecto en el que participé, sin material publicable -->
+      <article class="tarjeta sin-imagen">
+        <div class="placa">CUI 2574482</div>
+        <h4>I.E. Fe y Alegría 28</h4>
+        <p class="dato">Educación · Chiclayo · Revit</p>
+        <p>Modelado BIM de arquitectura en Revit para el expediente técnico y apoyo en los planos del partido arquitectónico.</p>
       </article>
+    </div>
 
+    <!-- 3.2 Diseño arquitectónico -->
+    <h3 class="grupo">Diseño arquitectónico y visualización</h3>
+    <div class="grilla">
       <article class="tarjeta" data-galeria="img/templo-1.jpg,img/templo-2.jpg,img/templo-3.jpg,img/templo-4.jpg,img/templo-5.jpg">
-        <img src="img/templo-1.jpg" alt="Render de la fachada del templo en Motupe" loading="lazy" class="vertical abajo">
-        <h3>Templo en Motupe</h3>
+        <img src="img/templo-1.jpg" alt="Render de la fachada del templo en Motupe" loading="lazy" class="abajo">
+        <h4>Templo en Motupe</h4>
         <p class="dato">Religioso · Motupe, Lambayeque</p>
         <p>Fachada, nave principal y ambientes complementarios, con diseño de interiores y renders.</p>
         <span class="ver">Ver 5 imágenes</span>
       </article>
-
       <article class="tarjeta" data-galeria="img/instituto-1.jpg,img/instituto-2.jpg,img/instituto-3.jpg,img/instituto-4.jpg,img/instituto-5.jpg,img/instituto-6.jpg">
         <img src="img/instituto-1.jpg" alt="Render del Instituto Metropolitano" loading="lazy">
-        <h3>Instituto Metropolitano</h3>
+        <h4>Instituto Metropolitano</h4>
         <p class="dato">Educación · Twinmotion</p>
         <p>Edificio institucional de varios niveles: exteriores, terraza, interiores y láminas de arquitectura.</p>
         <span class="ver">Ver 6 imágenes</span>
       </article>
-
       <article class="tarjeta" data-galeria="img/hibrido-1.jpg,img/hibrido-2.jpg,img/hibrido-3.jpg,img/hibrido-4.jpg,img/hibrido-5.jpg">
         <img src="img/hibrido-1.jpg" alt="Render del Edificio Híbrido 1230" loading="lazy">
-        <h3>Edificio Híbrido 1230</h3>
+        <h4>Edificio Híbrido 1230</h4>
         <p class="dato">Proyecto académico · ArchiCAD</p>
         <p>Edificio de uso mixto frente al mar: volumetría, áreas comunes, terrazas y piscina.</p>
         <span class="ver">Ver 5 imágenes</span>
       </article>
-
       <article class="tarjeta" data-galeria="img/campestre-1.jpg,img/campestre-2.jpg,img/campestre-3.jpg,img/campestre-4.jpg,img/campestre-5.jpg">
         <img src="img/campestre-1.jpg" alt="Render de la vivienda campestre" loading="lazy">
-        <h3>Vivienda campestre</h3>
+        <h4>Vivienda campestre</h4>
         <p class="dato">Vivienda unifamiliar</p>
         <p>Vivienda de dos niveles: fachada, patio e interiores.</p>
         <span class="ver">Ver 5 imágenes</span>
       </article>
-
       <article class="tarjeta" data-galeria="img/turismo-1.jpg,img/turismo-2.jpg">
-        <img src="img/turismo-1.jpg" alt="Lámina del Módulo de Información Turística" loading="lazy" class="vertical">
-        <h3>Módulo de Información Turística</h3>
+        <img src="img/turismo-1.jpg" alt="Lámina del Módulo de Información Turística" loading="lazy" class="arriba">
+        <h4>Módulo de Información Turística</h4>
         <p class="dato">Proyecto académico · Olmos</p>
-        <p>Módulo de información turística: emplazamiento, cortes, elevaciones y renders.</p>
+        <p>Emplazamiento, cortes, elevaciones y renders.</p>
         <span class="ver">Ver 2 imágenes</span>
       </article>
-
       <article class="tarjeta" data-galeria="img/resort-1.jpg">
         <img src="img/resort-1.jpg" alt="Plot plan del resort de restauración agroforestal" loading="lazy">
-        <h3>Resort de Restauración Agroforestal</h3>
+        <h4>Resort de Restauración Agroforestal</h4>
         <p class="dato">Turismo · Huamachuco</p>
         <p>Plot plan del conjunto: volúmenes, accesos, estacionamiento y paisajismo.</p>
         <span class="ver">Ver imagen</span>
       </article>
-
     </div>
 
-    <!-- Proyectos en los que participé pero sin imágenes publicables -->
-    <h3 class="subtitulo-seccion">Otros proyectos</h3>
-    <ul class="otros">
-      <li><strong>I.E. Fe y Alegría 28</strong> (Chiclayo) — modelado BIM de arquitectura para el expediente técnico (CUI 2574482).</li>
-    </ul>
-  </section>
-
-  <!-- ========== 4. EXPERIENCIA ========== -->
-  <section id="experiencia" class="seccion">
-    <h2>Experiencia</h2>
+    <!-- 3.3 Experiencia en arquitectura (línea de tiempo) -->
+    <h3 class="grupo">Experiencia en arquitectura</h3>
     <div class="linea">
       <div class="item">
-        <span class="fecha">2025</span>
-        <h3>Asistente de Arquitectura</h3>
-        <p>Grupo Inmobiliario Jesús en Ti Confío S.A.C.</p>
+        <span class="fecha">Mar 2025 – Ago 2025</span>
+        <h4>Asistente de Arquitectura · Grupo Inmobiliario Jesús en Ti Confío S.A.C.</h4>
+        <p>Modelado BIM en ArchiCAD de expedientes de vivienda de interés social y gestión de sus trámites.</p>
       </div>
       <div class="item">
-        <span class="fecha">2025</span>
-        <h3>Modelador BIM</h3>
-        <p>Consorcio Educativo Sicán</p>
+        <span class="fecha">Ene 2025 – Mar 2025</span>
+        <h4>Modelador BIM · Consorcio Educativo Sicán</h4>
+        <p>Modelado BIM en Revit para el expediente técnico de la I.E. Fe y Alegría 28 (CUI 2574482), Chiclayo.</p>
       </div>
       <div class="item">
-        <span class="fecha">2023 – 2024</span>
-        <h3>Modelador BIM en Arquitectura</h3>
-        <p>Consultoría Arq. José Javier Puelles Salés</p>
-      </div>
-      <div class="item">
-        <span class="fecha">2023 – 2026</span>
-        <h3>Catastro y urbanismo</h3>
-        <p>COFOPRI, Municipalidad de San Borja, Municipalidad Provincial de Chiclayo, entre otros.</p>
+        <span class="fecha">Nov 2023 – Feb 2024</span>
+        <h4>Modelador BIM en Arquitectura · Consultoría Arq. José Javier Puelles Salés</h4>
+        <p>Modelado BIM en Revit, desarrollo planimétrico y 3D para la reformulación del expediente del Mercado Municipal de Ayabaca (CUI 2482381).</p>
       </div>
     </div>
   </section>
 
-  <!-- ========== 5. CONTACTO ========== -->
+  <!-- ========== 4. URBANISTA ========== -->
+  <section id="urbanista" class="seccion">
+    <p class="etiqueta-seccion">Perfil 2</p>
+    <h2>Urbanista</h2>
+    <p class="intro">Planificación urbana, habilitaciones urbanas, catastro y control de calidad de información gráfica y alfanumérica.</p>
+    <ul class="etiquetas">
+      <li>QGIS</li><li>ArcGIS</li><li>SICUN</li><li>AutoCAD</li><li>Ortofotos e imágenes satelitales</li>
+      <li>Búsqueda catastral SUNARP</li><li>Saneamiento físico legal</li><li>Excel y Power BI</li>
+    </ul>
+
+    <!-- 4.1 Planificación y habilitaciones urbanas -->
+    <h3 class="grupo">Planificación y habilitaciones urbanas</h3>
+    <div class="grilla">
+      <article class="tarjeta" data-galeria="img/lotizacion-1.jpg,img/lotizacion-2.jpg,img/lotizacion-3.jpg,img/lotizacion-4.jpg,img/lotizacion-5.jpg">
+        <img src="img/lotizacion-1.jpg" alt="Render del ingreso a la lotización" loading="lazy">
+        <h4>Lotización Villa Palmeras</h4>
+        <p class="dato">Habilitación urbana</p>
+        <p>Propuesta de lotización: trazado de vías, áreas verdes, equipamiento y modelado 3D del conjunto.</p>
+        <span class="ver">Ver 5 imágenes</span>
+      </article>
+      <article class="tarjeta sin-imagen">
+        <div class="placa">Planeamiento integral</div>
+        <h4>Expedientes de planeamiento y habilitación</h4>
+        <p class="dato">Grupo Inmobiliario Jesús en Ti Confío · 2025</p>
+        <p>Elaboración de expedientes de planeamiento integral y habilitaciones urbanas, y gestión de sus trámites.</p>
+      </article>
+      <article class="tarjeta sin-imagen">
+        <div class="placa">Chiclayo 2023 – 2024</div>
+        <h4>Planos catastrales y habilitaciones aprobadas</h4>
+        <p class="dato">IMPTGC · Municipalidad Provincial de Chiclayo</p>
+        <p>Procesamiento de los planos catastrales de Chiclayo y de expedientes de habilitaciones urbanas aprobadas; identificación de aportes sin uso y compatibilización con ortofoto de dron.</p>
+      </article>
+    </div>
+
+    <!-- 4.2 Catastro: logros con cifras -->
+    <h3 class="grupo">Catastro</h3>
+    <div class="logros">
+      <div class="logro">
+        <strong>507</strong>
+        <h4>Municipalidad de San Borja · 2026</h4>
+        <p>Unidades catastrales con control de calidad, validando la información de campo con documentación registral y predial, ortofotos y fotografías.</p>
+      </div>
+      <div class="logro">
+        <strong>3,200</strong>
+        <h4>N &amp; P Forest Wood Work · Proyecto UE003-COFOPRI · 2026</h4>
+        <p>Unidades catastrales con control de calidad (QA1). Definí la lógica de validación de herramientas ejecutables que detectan inconsistencias gráfico–alfanuméricas y errores topológicos desde CAD.</p>
+      </div>
+      <div class="logro">
+        <strong>792</strong>
+        <h4>UE003-COFOPRI · Convenio Instituto Catastral de Lima · 2025</h4>
+        <p>Unidades catastrales verificadas en el SICUN y levantamiento catastral de predios del Cercado de Lima.</p>
+      </div>
+      <div class="logro">
+        <strong>20,160</strong>
+        <h4>Análisis Geográficos S.A.C. · 2024</h4>
+        <p>Lotes urbanos levantados en campo en 5 distritos de Lambayeque y revisión cartográfica de 4,575 predios (Lambayeque, Piura y Lima).</p>
+      </div>
+    </div>
+
+    <!-- 4.3 Experiencia en urbanismo y catastro -->
+    <h3 class="grupo">Experiencia en urbanismo y catastro</h3>
+    <div class="linea">
+      <div class="item">
+        <span class="fecha">Nov 2026 – Dic 2026</span>
+        <h4>Asistencia Técnica en Control del Sistema de Registro Catastral · Municipalidad de San Borja</h4>
+      </div>
+      <div class="item">
+        <span class="fecha">Ene 2026 – Oct 2026</span>
+        <h4>Técnico de Control de Calidad de Información Catastral · N &amp; P Forest Wood Work S.R.L.</h4>
+      </div>
+      <div class="item">
+        <span class="fecha">Sep 2025 – Dic 2025</span>
+        <h4>Técnico Catastral · UE003-COFOPRI (Convenio con el Instituto Catastral de Lima)</h4>
+      </div>
+      <div class="item">
+        <span class="fecha">Jul 2024 – Dic 2024</span>
+        <h4>Editor y Técnico de Campo · Análisis Geográficos S.A.C.</h4>
+      </div>
+      <div class="item">
+        <span class="fecha">Ago 2023 – May 2024</span>
+        <h4>Asistente de Arquitectura y Urbanismo · IMPTGC – Municipalidad Provincial de Chiclayo</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 5. FORMACIÓN (con pestañas) ========== -->
+  <!--
+    Cada botón .pestana tiene data-panel="..." con el id del panel que muestra.
+    Al hacer clic, script.js oculta los demás paneles y muestra solo ese.
+  -->
+  <section id="formacion" class="seccion">
+    <h2>Formación</h2>
+    <div class="pestanas" role="tablist">
+      <button class="pestana activa" data-panel="p-academica" role="tab">Académica</button>
+      <button class="pestana" data-panel="p-diplomados" role="tab">Diplomados</button>
+      <button class="pestana" data-panel="p-certificaciones" role="tab">Certificaciones</button>
+      <button class="pestana" data-panel="p-capacitacion" role="tab">Capacitación</button>
+      <button class="pestana" data-panel="p-software" role="tab">Software</button>
+      <button class="pestana" data-panel="p-reconocimientos" role="tab">Reconocimientos</button>
+    </div>
+
+    <div id="p-academica" class="panel" role="tabpanel">
+      <div class="item-formacion">
+        <h4>Bachiller en Arquitectura</h4>
+        <p>Universidad Nacional Pedro Ruiz Gallo · Lambayeque · 2017 – 2023 · Grado obtenido en abril de 2024</p>
+      </div>
+      <div class="item-formacion">
+        <h4>Ciencia de Datos e Inteligencia Artificial (en curso)</h4>
+        <p>Instituto Continental · modalidad a distancia · desde agosto de 2026</p>
+      </div>
+      <div class="item-formacion">
+        <h4>Idiomas</h4>
+        <p>Español: nativo · Inglés: básico</p>
+      </div>
+    </div>
+
+    <div id="p-diplomados" class="panel" role="tabpanel" hidden>
+      <ul class="lista">
+        <li><strong>Gestión de la Calidad de Proyectos de Construcción: ISO 9001 &amp; PMBOK</strong> — Diploma de especialización · 2026</li>
+        <li><strong>Gestión y Administración Pública</strong> — Diploma de especialización · 2026</li>
+        <li><strong>Verificador Común y Catastral</strong> — INFOPRE · 2023</li>
+        <li><strong>Saneamiento Físico Legal de Predios vía COFOPRI</strong> — INFOPRE · 2023</li>
+        <li><strong>Habilitaciones Urbanas</strong> — INFOPRE · 2023</li>
+        <li><strong>Planes Urbanos, Cambio de Zonificación y Planeamiento Integral</strong> — INFOPRE · 2023</li>
+      </ul>
+    </div>
+
+    <div id="p-certificaciones" class="panel" role="tabpanel" hidden>
+      <ul class="lista">
+        <li><strong>Certificado de Competencia Laboral</strong> — COFOPRI / MTPE · 2026: levantar y actualizar la información catastral en campo.</li>
+        <li><strong>Autodesk:</strong> Automatización con Dynamo y Python para Revit (40 h) · Navisworks Manage · Modelador BIM Revit Arquitectura, Estructuras y MEP.</li>
+        <li><strong>SENCICO:</strong> Civil 3D · Gestión y Control de Proyectos con MS Project · Costos y Presupuestos con S10.</li>
+        <li><strong>Cámara de Comercio Exterior:</strong> Especialista en Microsoft Excel (incluye Power BI) · Especialista en Ofimática.</li>
+        <li><strong>Vanzys:</strong> Lumion · V-Ray para SketchUp.</li>
+        <li><strong>Netzun:</strong> Adobe Photoshop · Adobe Illustrator.</li>
+      </ul>
+    </div>
+
+    <div id="p-capacitacion" class="panel" role="tabpanel" hidden>
+      <ul class="lista">
+        <li><strong>COFOPRI:</strong> Programa de Especialización de Catastro Urbano Nacional (2026) · Servicio de Catastro Urbano Nacional (2024) · Gestión y Uso de la Información Catastral (2024) · El Catastro y su Vinculación con el Registro (2024) · Análisis de Riesgo con Fines de Formalización (2023).</li>
+        <li><strong>SUNARP:</strong> Actualización en Materia Catastral y Asignación del Código Único Catastral (2026) · Extensión Universitaria Cátedra SUNARP (2025) · Saneamiento de Áreas, Linderos y Medidas Perimétricas (2025).</li>
+        <li><strong>Telemática:</strong> Soluciones Geoespaciales para la Gestión del Territorio (2026).</li>
+      </ul>
+    </div>
+
+    <div id="p-software" class="panel" role="tabpanel" hidden>
+      <div class="software">
+        <div><h4>BIM y CAD</h4><p>ArchiCAD (avanzado) · AutoCAD (avanzado) · Revit (intermedio) · Dynamo · SketchUp (intermedio) · Navisworks Manage (básico) · Civil 3D (básico)</p></div>
+        <div><h4>Visualización y diseño</h4><p>Lumion (avanzado) · Twinmotion (avanzado) · Photoshop (intermedio) · V-Ray (básico) · Illustrator (básico)</p></div>
+        <div><h4>SIG y catastro</h4><p>QGIS (intermedio) · ArcGIS (intermedio) · SICUN · ortofotos e imágenes satelitales</p></div>
+        <div><h4>Datos y ofimática</h4><p>Excel (avanzado) · Microsoft Office (avanzado) · Power BI (intermedio) · automatización de procesos con IA</p></div>
+      </div>
+    </div>
+
+    <div id="p-reconocimientos" class="panel" role="tabpanel" hidden>
+      <ul class="lista">
+        <li><strong>Beca Permanencia</strong> — PRONABEC</li>
+        <li><strong>Aspire Leaders Program</strong></li>
+        <li><strong>Parlamento Joven</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== 6. CONTACTO ========== -->
+  <!-- wa.me/51NUMERO abre un chat de WhatsApp; ?text= deja un mensaje escrito (los espacios van como %20) -->
   <section id="contacto" class="seccion contacto">
     <h2>Contacto</h2>
-    <p>Correo: <a href="mailto:nestordaniel.10.04@gmail.com">nestordaniel.10.04@gmail.com</a></p>
-    <p>Lambayeque, Perú</p>
+    <p>Celular: <a href="tel:+51990937280">+51 990 937 280</a> · Correo: <a href="mailto:nestordaniel.10.04@gmail.com">nestordaniel.10.04@gmail.com</a></p>
+    <p>Lambayeque, Perú · Disponibilidad para trasladarme</p>
+    <div class="botones-contacto">
+      <a class="boton-contacto whatsapp" href="https://wa.me/51990937280?text=Hola%20Nestor%2C%20vi%20tu%20portafolio%20y%20quisiera%20contactarte." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      <a class="boton-contacto correo" href="mailto:nestordaniel.10.04@gmail.com?subject=Contacto%20desde%20tu%20portafolio">Enviar correo</a>
+    </div>
   </section>
 
   <footer>

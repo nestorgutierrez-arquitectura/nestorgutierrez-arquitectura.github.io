@@ -1,13 +1,15 @@
 /* ===== Variables: cambia aquí los colores y se actualiza toda la página ===== */
 :root {
   --azul: #1f3a5f;      /* color principal (títulos, menú) */
+  --acento: #c8783c;    /* color de detalle (cifras, línea de pestañas) */
   --gris: #f4f4f2;      /* fondo de secciones alternas */
   --texto: #2b2b2b;     /* color del texto */
+  --suave: #777;        /* textos secundarios */
 }
 
 /* ===== Reglas generales ===== */
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }            /* desplazamiento suave al hacer clic en el menú */
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }  /* desplazamiento suave y deja espacio al menú fijo */
 body {
   font-family: "Segoe UI", Arial, sans-serif;
   color: var(--texto);
@@ -39,45 +41,95 @@ a { color: var(--azul); }
   color: white;
 }
 .portada h1 { font-size: 2.6rem; }
-.subtitulo { margin: 12px 0 28px; opacity: 0.85; }
+.subtitulo { margin: 12px 0 28px; opacity: 0.9; }
+.botones { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
 .boton {
   padding: 12px 28px;
   border: 2px solid white;
   color: white;
   text-decoration: none;
+  min-width: 150px;
 }
 .boton:hover { background: white; color: var(--azul); }
 
 /* ===== Secciones ===== */
 .seccion { padding: 80px 8%; }
 .seccion:nth-of-type(even) { background: var(--gris); }   /* alterna el fondo */
-.seccion h2 { color: var(--azul); margin-bottom: 24px; font-size: 1.8rem; }
+.seccion h2 { color: var(--azul); margin-bottom: 16px; font-size: 1.8rem; }
+.etiqueta-seccion { text-transform: uppercase; letter-spacing: 2px; font-size: 0.75rem; color: var(--acento); font-weight: 600; }
+.intro { max-width: 760px; margin-bottom: 8px; }
+.grupo { color: var(--azul); font-size: 1.2rem; margin: 48px 0 18px; padding-bottom: 6px; border-bottom: 2px solid var(--acento); display: inline-block; }
 
 /* Etiquetas de programas */
-.etiquetas { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-.etiquetas li { border: 1px solid var(--azul); padding: 4px 14px; font-size: 0.9rem; }
+.etiquetas { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.etiquetas li { border: 1px solid var(--azul); padding: 4px 14px; font-size: 0.85rem; background: white; }
+
+/* ===== Cifras destacadas (Sobre mí) ===== */
+/* auto-fit + minmax: tantas columnas como quepan, cada una de mínimo 180px */
+.cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin-top: 32px; }
+.cifra { background: white; border-top: 4px solid var(--acento); padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+.cifra strong { display: block; font-size: 2rem; color: var(--azul); line-height: 1.1; }
+.cifra span { font-size: 0.9rem; color: var(--suave); }
 
 /* ===== Proyectos: grilla de tarjetas ===== */
-/* auto-fill + minmax: pone tantas columnas como quepan, cada una de mínimo 260px */
-.grilla {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 28px;
-}
+.grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 28px; }
 .tarjeta { background: white; border: 1px solid #ddd; cursor: pointer; transition: box-shadow .2s; }
 .tarjeta:hover { box-shadow: 0 6px 18px rgba(0,0,0,.12); }
-.tarjeta h3, .tarjeta p, .tarjeta .ver { padding: 0 18px; }
-.tarjeta h3 { margin-top: 16px; }
+.tarjeta h4, .tarjeta p, .tarjeta .ver { padding: 0 18px; }
+.tarjeta h4 { margin-top: 14px; font-size: 1.05rem; }
+.tarjeta p:last-child { padding-bottom: 18px; }
 /* object-fit: cover recorta la imagen para llenar el alto sin deformarla */
 .tarjeta img { width: 100%; height: 200px; object-fit: cover; display: block; }
-.tarjeta img.vertical { object-position: center 30%; }   /* imágenes verticales: muestra la parte alta */
-.tarjeta img.abajo { object-position: center 72%; }      /* muestra la parte baja (fachada) */
+.tarjeta img.arriba { object-position: center 25%; }  /* imagen vertical: muestra la parte alta */
+.tarjeta img.abajo  { object-position: center 72%; }  /* imagen vertical: muestra la parte baja */
 .ver { display: block; padding-bottom: 18px !important; margin-top: 8px; font-size: 0.85rem; color: var(--azul); font-weight: 600; }
-.dato { font-size: 0.85rem; color: #777; }
+.dato { font-size: 0.85rem; color: var(--suave); }
 
-/* Otros proyectos (sin imágenes) */
-.subtitulo-seccion { color: var(--azul); margin: 48px 0 12px; }
-.otros { padding-left: 20px; }
+/* Tarjetas sin imagen: una "placa" de color en lugar de la foto */
+.tarjeta.sin-imagen { cursor: default; }
+.placa {
+  height: 120px; display: flex; align-items: center; justify-content: center;
+  background: var(--azul); color: white; font-weight: 600; letter-spacing: 1px; text-align: center; padding: 0 12px;
+}
+
+/* ===== Logros de catastro ===== */
+.logros { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.logro { background: white; padding: 20px; border-left: 4px solid var(--azul); }
+.logro strong { font-size: 2rem; color: var(--acento); line-height: 1.1; }
+.logro h4 { font-size: 0.95rem; margin: 6px 0; }
+.logro p { font-size: 0.9rem; }
+
+/* ===== Experiencia: línea de tiempo ===== */
+.linea { border-left: 3px solid var(--azul); padding-left: 24px; }
+.item { margin-bottom: 22px; }
+.item h4 { font-size: 1rem; }
+.fecha { font-size: 0.85rem; color: var(--suave); }
+
+/* ===== Formación: pestañas ===== */
+.pestanas { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 2px solid #ddd; margin-bottom: 24px; }
+.pestana {
+  background: none; border: none; padding: 10px 18px; cursor: pointer;
+  font: inherit; color: var(--suave);
+  border-bottom: 3px solid transparent; margin-bottom: -2px;   /* la línea activa tapa la línea gris */
+}
+.pestana:hover { color: var(--azul); }
+.pestana.activa { color: var(--azul); font-weight: 600; border-bottom-color: var(--acento); }
+.panel { animation: aparecer .25s ease; }
+@keyframes aparecer { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.item-formacion { margin-bottom: 18px; }
+.lista { padding-left: 20px; }
+.lista li { margin-bottom: 10px; }
+.software { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.software div { background: white; padding: 16px; border: 1px solid #ddd; }
+
+/* ===== Contacto ===== */
+.contacto { text-align: center; }
+.botones-contacto { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+.boton-contacto { padding: 12px 26px; color: white; text-decoration: none; font-weight: 600; }
+.boton-contacto.whatsapp { background: #25d366; }
+.boton-contacto.correo { background: var(--azul); }
+.boton-contacto:hover { opacity: .88; }
+footer { text-align: center; padding: 20px; font-size: 0.85rem; color: var(--suave); }
 
 /* ===== Visor de imágenes ===== */
 .visor {
@@ -95,18 +147,11 @@ a { color: var(--azul); }
 .visor-flecha.der { right: 8px; }
 .visor-contador { position: absolute; bottom: 14px; color: #ccc; font-size: 0.9rem; }
 
-/* ===== Experiencia: línea de tiempo ===== */
-.linea { border-left: 3px solid var(--azul); padding-left: 24px; }
-.item { margin-bottom: 28px; }
-.fecha { font-size: 0.85rem; color: #777; }
-
-/* ===== Contacto y pie ===== */
-.contacto { text-align: center; }
-footer { text-align: center; padding: 20px; font-size: 0.85rem; color: #777; }
-
 /* ===== Celular: pantallas menores a 700px ===== */
 @media (max-width: 700px) {
   .menu { padding: 14px 5%; }
   .menu nav a { margin-left: 10px; font-size: 0.8rem; }
   .portada h1 { font-size: 1.8rem; }
+  .seccion { padding: 56px 6%; }
+  .pestana { padding: 8px 10px; font-size: 0.85rem; }
 }
