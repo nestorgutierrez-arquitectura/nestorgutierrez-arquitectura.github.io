@@ -24,6 +24,7 @@
   </header>
 
   <!-- ========== 1. PORTADA ========== -->
+  <!-- La imagen de fondo se define en style.css (.portada) -->
   <section id="inicio" class="portada">
     <h1>Nestor Daniel Gutierrez Ambulay</h1>
     <p class="subtitulo">Bachiller en Arquitectura · Modelado BIM · Expedientes técnicos</p>
@@ -42,49 +43,107 @@
     <ul class="etiquetas">
       <li>ArchiCAD</li>
       <li>Revit</li>
+      <li>Dynamo</li>
       <li>AutoCAD</li>
       <li>Navisworks</li>
       <li>Lumion</li>
       <li>Twinmotion</li>
+      <li>ArcGIS</li>
       <li>QGIS</li>
     </ul>
   </section>
 
   <!-- ========== 3. PROYECTOS ========== -->
-  <!-- Cada <article class="tarjeta"> es un proyecto. Para agregar uno, copia un bloque completo -->
+  <!--
+    Cada <article class="tarjeta"> es un proyecto.
+    - La primera <img> es la portada de la tarjeta.
+    - El atributo data-galeria lista TODAS las imágenes del proyecto, separadas por comas.
+      Al hacer clic en la tarjeta se abre el visor con esas imágenes (ver script.js).
+    Para agregar un proyecto: copia un bloque <article> completo, cambia textos e imágenes.
+  -->
   <section id="proyectos" class="seccion">
     <h2>Proyectos</h2>
     <div class="grilla">
 
-      <article class="tarjeta">
-        <div class="imagen">Imagen del proyecto</div>
-        <h3>I.E. Fe y Alegría 28</h3>
-        <p class="dato">Educación · Chiclayo · Revit</p>
-        <p>Modelado BIM de arquitectura para el expediente técnico (CUI 2574482).</p>
-      </article>
-
-      <article class="tarjeta">
-        <div class="imagen">Imagen del proyecto</div>
+      <article class="tarjeta" data-galeria="img/ayabaca-1.jpg,img/ayabaca-2.jpg,img/ayabaca-3.jpg,img/ayabaca-4.jpg">
+        <img src="img/ayabaca-1.jpg" alt="Render del Mercado Municipal de Ayabaca" loading="lazy">
         <h3>Mercado Municipal de Ayabaca</h3>
         <p class="dato">Comercio · Piura · Revit</p>
         <p>Modelado BIM, desarrollo planimétrico y modelado 3D para la reformulación del expediente técnico (CUI 2482381).</p>
+        <span class="ver">Ver 4 imágenes</span>
       </article>
 
-      <article class="tarjeta">
-        <div class="imagen">Imagen del proyecto</div>
+      <article class="tarjeta" data-galeria="img/vis-1.jpg,img/vis-2.jpg,img/vis-3.jpg,img/vis-4.jpg">
+        <img src="img/vis-1.jpg" alt="Render de módulo de vivienda de interés social" loading="lazy">
+        <h3>Módulos de vivienda de interés social</h3>
+        <p class="dato">Vivienda · Techo Propio</p>
+        <p>Módulos de vivienda de interés social: distribución, modelado 3D y renders de fachada, planta e interiores.</p>
+        <span class="ver">Ver 4 imágenes</span>
+      </article>
+
+      <article class="tarjeta" data-galeria="img/lotizacion-1.jpg,img/lotizacion-2.jpg,img/lotizacion-3.jpg,img/lotizacion-4.jpg,img/lotizacion-5.jpg">
+        <img src="img/lotizacion-1.jpg" alt="Render del ingreso a la lotización" loading="lazy">
+        <h3>Lotización Villa Palmeras</h3>
+        <p class="dato">Habilitación urbana</p>
+        <p>Propuesta de lotización: trazado de vías, áreas verdes, equipamiento y modelado 3D del conjunto.</p>
+        <span class="ver">Ver 5 imágenes</span>
+      </article>
+
+      <article class="tarjeta" data-galeria="img/templo-1.jpg,img/templo-2.jpg,img/templo-3.jpg,img/templo-4.jpg,img/templo-5.jpg">
+        <img src="img/templo-1.jpg" alt="Render de la fachada del templo en Motupe" loading="lazy" class="vertical abajo">
+        <h3>Templo en Motupe</h3>
+        <p class="dato">Religioso · Motupe, Lambayeque</p>
+        <p>Fachada, nave principal y ambientes complementarios, con diseño de interiores y renders.</p>
+        <span class="ver">Ver 5 imágenes</span>
+      </article>
+
+      <article class="tarjeta" data-galeria="img/instituto-1.jpg,img/instituto-2.jpg,img/instituto-3.jpg,img/instituto-4.jpg,img/instituto-5.jpg,img/instituto-6.jpg">
+        <img src="img/instituto-1.jpg" alt="Render del Instituto Metropolitano" loading="lazy">
+        <h3>Instituto Metropolitano</h3>
+        <p class="dato">Educación · Twinmotion</p>
+        <p>Edificio institucional de varios niveles: exteriores, terraza, interiores y láminas de arquitectura.</p>
+        <span class="ver">Ver 6 imágenes</span>
+      </article>
+
+      <article class="tarjeta" data-galeria="img/hibrido-1.jpg,img/hibrido-2.jpg,img/hibrido-3.jpg,img/hibrido-4.jpg,img/hibrido-5.jpg">
+        <img src="img/hibrido-1.jpg" alt="Render del Edificio Híbrido 1230" loading="lazy">
         <h3>Edificio Híbrido 1230</h3>
         <p class="dato">Proyecto académico · ArchiCAD</p>
-        <p>Descripción del proyecto.</p>
+        <p>Edificio de uso mixto frente al mar: volumetría, áreas comunes, terrazas y piscina.</p>
+        <span class="ver">Ver 5 imágenes</span>
       </article>
 
-      <article class="tarjeta">
-        <div class="imagen">Imagen del proyecto</div>
-        <h3>Licupis</h3>
-        <p class="dato">Proyecto · AutoCAD</p>
-        <p>Descripción del proyecto.</p>
+      <article class="tarjeta" data-galeria="img/campestre-1.jpg,img/campestre-2.jpg,img/campestre-3.jpg,img/campestre-4.jpg,img/campestre-5.jpg">
+        <img src="img/campestre-1.jpg" alt="Render de la vivienda campestre" loading="lazy">
+        <h3>Vivienda campestre</h3>
+        <p class="dato">Vivienda unifamiliar</p>
+        <p>Vivienda de dos niveles: fachada, patio e interiores.</p>
+        <span class="ver">Ver 5 imágenes</span>
+      </article>
+
+      <article class="tarjeta" data-galeria="img/turismo-1.jpg,img/turismo-2.jpg">
+        <img src="img/turismo-1.jpg" alt="Lámina del Módulo de Información Turística" loading="lazy" class="vertical">
+        <h3>Módulo de Información Turística</h3>
+        <p class="dato">Proyecto académico · Olmos</p>
+        <p>Módulo de información turística: emplazamiento, cortes, elevaciones y renders.</p>
+        <span class="ver">Ver 2 imágenes</span>
+      </article>
+
+      <article class="tarjeta" data-galeria="img/resort-1.jpg">
+        <img src="img/resort-1.jpg" alt="Plot plan del resort de restauración agroforestal" loading="lazy">
+        <h3>Resort de Restauración Agroforestal</h3>
+        <p class="dato">Turismo · Huamachuco</p>
+        <p>Plot plan del conjunto: volúmenes, accesos, estacionamiento y paisajismo.</p>
+        <span class="ver">Ver imagen</span>
       </article>
 
     </div>
+
+    <!-- Proyectos en los que participé pero sin imágenes publicables -->
+    <h3 class="subtitulo-seccion">Otros proyectos</h3>
+    <ul class="otros">
+      <li><strong>I.E. Fe y Alegría 28</strong> (Chiclayo) — modelado BIM de arquitectura para el expediente técnico (CUI 2574482).</li>
+    </ul>
   </section>
 
   <!-- ========== 4. EXPERIENCIA ========== -->
@@ -125,5 +184,16 @@
     <p>© 2026 Nestor Gutierrez</p>
   </footer>
 
+  <!-- ========== VISOR DE IMÁGENES ========== -->
+  <!-- Está oculto hasta que se hace clic en una tarjeta. Lo controla script.js -->
+  <div id="visor" class="visor" hidden>
+    <button class="visor-cerrar" aria-label="Cerrar">×</button>
+    <button class="visor-flecha izq" aria-label="Anterior">‹</button>
+    <img id="visor-img" src="" alt="">
+    <button class="visor-flecha der" aria-label="Siguiente">›</button>
+    <p id="visor-contador" class="visor-contador"></p>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>

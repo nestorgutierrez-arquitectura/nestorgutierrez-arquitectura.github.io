@@ -1,0 +1,44 @@
+// ===== Visor de imágenes (galería) =====
+// Cuando haces clic en una tarjeta, este código lee su atributo data-galeria,
+// guarda la lista de imágenes y muestra la primera en pantalla completa.
+
+const visor = document.getElementById('visor');        // el fondo oscuro
+const visorImg = document.getElementById('visor-img');  // la imagen grande
+const contador = document.getElementById('visor-contador');
+
+let imagenes = [];  // lista de rutas del proyecto abierto
+let actual = 0;     // posición de la imagen que se está viendo
+
+// Muestra la imagen número "i" de la lista
+function mostrar(i) {
+  // % hace que al pasar la última vuelva a la primera (y al revés)
+  actual = (i + imagenes.length) % imagenes.length;
+  visorImg.src = imagenes[actual];
+  contador.textContent = (actual + 1) + ' / ' + imagenes.length;
+}
+
+// 1) A cada tarjeta le agregamos el evento "clic"
+document.querySelectorAll('.tarjeta[data-galeria]').forEach(function (tarjeta) {
+  tarjeta.addEventListener('click', function () {
+    imagenes = tarjeta.dataset.galeria.split(',');  // texto -> lista
+    mostrar(0);
+    visor.hidden = false;                           // aparece el visor
+  });
+});
+
+// 2) Botones del visor
+function cerrar() { visor.hidden = true; }
+document.querySelector('.visor-cerrar').addEventListener('click', cerrar);
+document.querySelector('.visor-flecha.izq').addEventListener('click', function () { mostrar(actual - 1); });
+document.querySelector('.visor-flecha.der').addEventListener('click', function () { mostrar(actual + 1); });
+
+// Clic en el fondo oscuro (fuera de la imagen) también cierra
+visor.addEventListener('click', function (e) { if (e.target === visor) cerrar(); });
+
+// 3) Teclado: Esc cierra, flechas cambian de imagen
+document.addEventListener('keydown', function (e) {
+  if (visor.hidden) return;
+  if (e.key === 'Escape') cerrar();
+  if (e.key === 'ArrowLeft') mostrar(actual - 1);
+  if (e.key === 'ArrowRight') mostrar(actual + 1);
+});

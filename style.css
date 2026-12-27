@@ -34,7 +34,8 @@ a { color: var(--azul); }
   display: flex; flex-direction: column; justify-content: center; align-items: center;
   text-align: center;
   padding: 0 8%;
-  background: var(--azul);
+  /* Imagen de fondo con una capa azul encima para que el texto se lea */
+  background: linear-gradient(rgba(31,58,95,0.78), rgba(31,58,95,0.78)), url("img/ayabaca-1.jpg") center / cover;
   color: white;
 }
 .portada h1 { font-size: 2.6rem; }
@@ -63,17 +64,36 @@ a { color: var(--azul); }
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 28px;
 }
-.tarjeta { background: white; border: 1px solid #ddd; }
-.tarjeta h3, .tarjeta p { padding: 0 18px; }
+.tarjeta { background: white; border: 1px solid #ddd; cursor: pointer; transition: box-shadow .2s; }
+.tarjeta:hover { box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+.tarjeta h3, .tarjeta p, .tarjeta .ver { padding: 0 18px; }
 .tarjeta h3 { margin-top: 16px; }
-.tarjeta p:last-child { padding-bottom: 18px; }
-.imagen {
-  height: 180px;
-  background: #d9d9d6;
-  display: flex; align-items: center; justify-content: center;
-  color: #777; font-size: 0.9rem;
-}
+/* object-fit: cover recorta la imagen para llenar el alto sin deformarla */
+.tarjeta img { width: 100%; height: 200px; object-fit: cover; display: block; }
+.tarjeta img.vertical { object-position: center 30%; }   /* imágenes verticales: muestra la parte alta */
+.tarjeta img.abajo { object-position: center 72%; }      /* muestra la parte baja (fachada) */
+.ver { display: block; padding-bottom: 18px !important; margin-top: 8px; font-size: 0.85rem; color: var(--azul); font-weight: 600; }
 .dato { font-size: 0.85rem; color: #777; }
+
+/* Otros proyectos (sin imágenes) */
+.subtitulo-seccion { color: var(--azul); margin: 48px 0 12px; }
+.otros { padding-left: 20px; }
+
+/* ===== Visor de imágenes ===== */
+.visor {
+  position: fixed; inset: 0;              /* ocupa toda la pantalla */
+  background: rgba(0,0,0,.9);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 100;
+}
+.visor[hidden] { display: none; }
+.visor img { max-width: 88vw; max-height: 86vh; }
+.visor button { position: absolute; background: none; border: none; color: white; cursor: pointer; }
+.visor-cerrar { top: 12px; right: 22px; font-size: 2.4rem; }
+.visor-flecha { top: 50%; transform: translateY(-50%); font-size: 3rem; padding: 0 14px; }
+.visor-flecha.izq { left: 8px; }
+.visor-flecha.der { right: 8px; }
+.visor-contador { position: absolute; bottom: 14px; color: #ccc; font-size: 0.9rem; }
 
 /* ===== Experiencia: línea de tiempo ===== */
 .linea { border-left: 3px solid var(--azul); padding-left: 24px; }
@@ -86,6 +106,7 @@ footer { text-align: center; padding: 20px; font-size: 0.85rem; color: #777; }
 
 /* ===== Celular: pantallas menores a 700px ===== */
 @media (max-width: 700px) {
-  .menu nav a { margin-left: 12px; font-size: 0.9rem; }
+  .menu { padding: 14px 5%; }
+  .menu nav a { margin-left: 10px; font-size: 0.8rem; }
   .portada h1 { font-size: 1.8rem; }
 }
