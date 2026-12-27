@@ -26,9 +26,11 @@ a { color: var(--azul); }
   border-bottom: 1px solid #ddd;
   z-index: 10;
 }
-.logo { font-weight: bold; font-size: 1.3rem; text-decoration: none; }
-.menu nav a { margin-left: 24px; text-decoration: none; color: var(--texto); }
+.logo img { height: 38px; display: block; }
+.menu-boton { display: none; background: none; border: none; font-size: 1.6rem; cursor: pointer; color: var(--azul); }
+.menu nav a { margin-left: 22px; text-decoration: none; color: var(--texto); font-size: 0.95rem; }
 .menu nav a:hover { color: var(--azul); }
+.menu nav a.activo { color: var(--azul); font-weight: 600; border-bottom: 2px solid var(--acento); }
 
 /* ===== Portada ===== */
 .portada {
@@ -40,7 +42,13 @@ a { color: var(--azul); }
   background: linear-gradient(rgba(31,58,95,0.78), rgba(31,58,95,0.78)), url("img/ayabaca-1.jpg") center / cover;
   color: white;
 }
+.inicio .portada { min-height: calc(100vh - 71px); }   /* en la página de inicio la portada llena la pantalla */
+.logo-portada { height: 120px; margin-bottom: 18px; }
 .portada h1 { font-size: 2.6rem; }
+/* Accesos de la portada: botones que abren cada página */
+.accesos { display: grid; grid-template-columns: repeat(3, minmax(160px, 1fr)); gap: 12px; max-width: 640px; width: 100%; }
+.accesos a { border: 2px solid rgba(255,255,255,.8); color: white; text-decoration: none; padding: 12px 10px; }
+.accesos a:hover { background: white; color: var(--azul); }
 .subtitulo { margin: 12px 0 28px; opacity: 0.9; }
 .botones { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
 .boton {
@@ -53,7 +61,7 @@ a { color: var(--azul); }
 .boton:hover { background: white; color: var(--azul); }
 
 /* ===== Secciones ===== */
-.seccion { padding: 80px 8%; }
+.seccion { padding: 64px 8% 80px; min-height: calc(100vh - 71px - 120px); }
 .seccion:nth-of-type(even) { background: var(--gris); }   /* alterna el fondo */
 .seccion h2 { color: var(--azul); margin-bottom: 16px; font-size: 1.8rem; }
 .etiqueta-seccion { text-transform: uppercase; letter-spacing: 2px; font-size: 0.75rem; color: var(--acento); font-weight: 600; }
@@ -129,7 +137,23 @@ a { color: var(--azul); }
 .boton-contacto.whatsapp { background: #25d366; }
 .boton-contacto.correo { background: var(--azul); }
 .boton-contacto:hover { opacity: .88; }
-footer { text-align: center; padding: 20px; font-size: 0.85rem; color: var(--suave); }
+footer { text-align: center; padding: 24px; font-size: 0.85rem; color: var(--suave); border-top: 1px solid #eee; }
+.logo-pie { height: 28px; margin-bottom: 4px; }
+
+/* ===== Sobre mí: foto + texto ===== */
+.perfil { display: flex; gap: 32px; align-items: center; }
+.foto {
+  flex: 0 0 200px; height: 240px; background: var(--azul);
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.foto img { width: 45%; }                                  /* logo provisional */
+.foto img.real { width: 100%; height: 100%; object-fit: cover; }  /* cuando pongas tu foto, agrégale class="real" */
+
+/* ===== Ciencia de Datos: fichas ===== */
+.fichas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; margin-top: 28px; }
+.ficha { border: 1px solid #ddd; border-top: 4px solid var(--azul); padding: 22px; background: white; }
+.ficha-etiqueta { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--acento); font-weight: 600; }
+.ficha h3 { color: var(--azul); margin: 6px 0 8px; font-size: 1.1rem; }
 
 /* ===== Visor de imágenes ===== */
 .visor {
@@ -150,7 +174,13 @@ footer { text-align: center; padding: 20px; font-size: 0.85rem; color: var(--sua
 /* ===== Celular: pantallas menores a 700px ===== */
 @media (max-width: 700px) {
   .menu { padding: 14px 5%; }
-  .menu nav a { margin-left: 10px; font-size: 0.8rem; }
+  /* el menú se esconde y aparece con el botón ☰ */
+  .menu-boton { display: block; }
+  .menu nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: white; flex-direction: column; border-bottom: 1px solid #ddd; }
+  .menu nav.abierto { display: flex; }
+  .menu nav a { margin: 0; padding: 12px 6%; border-top: 1px solid #f0f0f0; }
+  .accesos { grid-template-columns: repeat(2, 1fr); }
+  .perfil { flex-direction: column; }
   .portada h1 { font-size: 1.8rem; }
   .seccion { padding: 56px 6%; }
   .pestana { padding: 8px 10px; font-size: 0.85rem; }

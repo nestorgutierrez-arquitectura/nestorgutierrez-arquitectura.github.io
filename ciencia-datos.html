@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Configuración básica de la página -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ciencia de Datos e IA | Nestor Gutierrez</title>
+  <meta name="description" content="Portafolio de Nestor Daniel Gutierrez Ambulay, bachiller en Arquitectura: modelado BIM, expedientes técnicos, urbanismo, catastro y ciencia de datos.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <!-- Todas las páginas comparten la misma hoja de estilos -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== MENÚ (igual en todas las páginas) ========== -->
+  <!-- Cada enlace abre otra página .html; la clase "activo" marca la página actual -->
+  <header class="menu">
+    <a href="index.html" class="logo" aria-label="Inicio"><img src="img/logo-azul.svg" alt="Logo NG"></a>
+    <button class="menu-boton" aria-label="Abrir menú">☰</button>
+    <nav>
+      <a href="sobre-mi.html">Sobre mí</a>
+      <a href="formacion.html">Formación</a>
+      <a href="arquitectura.html">Arquitectura</a>
+      <a href="urbanismo.html">Urbanismo</a>
+      <a href="ciencia-datos.html" class="activo">Ciencia de Datos e IA</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+  </header>
+
+  <section class="seccion">
+    <h2>Ciencia de Datos e IA</h2>
+    <p class="intro">Automatización de procesos en catastro y BIM, y formación en ciencia de datos.</p>
+    <!-- Cada .ficha es un apartado; para agregar uno, copia un bloque <article class="ficha"> -->
+    <div class="fichas">
+      <article class="ficha">
+        <span class="ficha-etiqueta">Estudios</span>
+        <h3>Ciencia de Datos e Inteligencia Artificial</h3>
+        <p>Carrera en el Instituto Continental (a distancia, desde 2026). Cursos de Python e IA con Gemini (Santander Open Academy).</p>
+      </article>
+      <article class="ficha">
+        <span class="ficha-etiqueta">Automatización en catastro</span>
+        <h3>Herramientas de validación catastral</h3>
+        <p>Definí la lógica de herramientas ejecutables que detectan inconsistencias gráfico–alfanuméricas y errores topológicos desde CAD (proyecto UE003-COFOPRI).</p>
+      </article>
+      <article class="ficha">
+        <span class="ficha-etiqueta">Automatización en BIM</span>
+        <h3>Dynamo y Python para Revit</h3>
+        <p>Automatización con Dynamo y Python Script en Revit (curso de 40 h, Autodesk ATC). Proyecto final: colocación de luminarias a partir de un DWG.</p>
+      </article>
+      <article class="ficha">
+        <span class="ficha-etiqueta">Proyectos</span>
+        <h3>Programación en Python</h3>
+        <p>Trabajos del curso de Fundamentos de Programación en Python, con control de versiones en GitHub.</p>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <img src="img/logo-azul.svg" alt="" class="logo-pie">
+    <p>© 2026 Nestor Gutierrez</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

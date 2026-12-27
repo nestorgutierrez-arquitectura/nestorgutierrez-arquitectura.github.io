@@ -1,3 +1,11 @@
+// ===== Menú en celular: el botón ☰ muestra u oculta los enlaces =====
+const botonMenu = document.querySelector('.menu-boton');
+if (botonMenu) {
+  botonMenu.addEventListener('click', function () {
+    document.querySelector('.menu nav').classList.toggle('abierto');
+  });
+}
+
 // ===== Pestañas de Formación =====
 // Cada botón .pestana guarda en data-panel el id del panel que debe mostrar.
 document.querySelectorAll('.pestana').forEach(function (boton) {
@@ -12,6 +20,8 @@ document.querySelectorAll('.pestana').forEach(function (boton) {
 });
 
 // ===== Visor de imágenes (galería) =====
+// Solo existe en Arquitectura y Urbanismo; en las otras páginas se salta todo este bloque.
+if (document.getElementById('visor')) {
 // Cuando haces clic en una tarjeta, este código lee su atributo data-galeria,
 // guarda la lista de imágenes y muestra la primera en pantalla completa.
 
@@ -55,3 +65,4 @@ document.addEventListener('keydown', function (e) {
   if (e.key === 'ArrowLeft') mostrar(actual - 1);
   if (e.key === 'ArrowRight') mostrar(actual + 1);
 });
+}
