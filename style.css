@@ -92,6 +92,11 @@ a { color: var(--azul); }
 .tarjeta img.abajo  { object-position: center 72%; }  /* imagen vertical: muestra la parte baja */
 .ver { display: block; padding-bottom: 18px !important; margin-top: 8px; font-size: 0.85rem; color: var(--azul); font-weight: 600; }
 .dato { font-size: 0.85rem; color: var(--suave); }
+.tarjeta { position: relative; }
+/* Etiqueta "▶ Video" sobre la imagen de las tarjetas que tienen recorrido */
+.badge-video { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,.7); color: white; font-size: 0.75rem; padding: 3px 9px; font-weight: 600; }
+/* Crédito del diseño cuando el proyecto es de otro autor */
+.credito { font-size: 0.8rem; color: var(--acento); font-style: italic; margin-top: 6px; }
 
 /* Tarjetas sin imagen: una "placa" de color en lugar de la foto */
 .tarjeta.sin-imagen { cursor: default; }
@@ -163,7 +168,8 @@ footer { text-align: center; padding: 24px; font-size: 0.85rem; color: var(--sua
   z-index: 100;
 }
 .visor[hidden] { display: none; }
-.visor img { max-width: 88vw; max-height: 86vh; }
+.visor img, .visor video { max-width: 88vw; max-height: 86vh; }
+.visor [hidden] { display: none; }
 .visor button { position: absolute; background: none; border: none; color: white; cursor: pointer; }
 .visor-cerrar { top: 12px; right: 22px; font-size: 2.4rem; }
 .visor-flecha { top: 50%; transform: translateY(-50%); font-size: 3rem; padding: 0 14px; }

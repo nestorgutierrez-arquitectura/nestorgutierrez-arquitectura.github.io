@@ -8,7 +8,7 @@
   <meta name="description" content="Portafolio de Nestor Daniel Gutierrez Ambulay, bachiller en Arquitectura: modelado BIM, expedientes técnicos, urbanismo, catastro y ciencia de datos.">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <!-- Todas las páginas comparten la misma hoja de estilos -->
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -38,12 +38,13 @@
     <!-- 4.1 Planificación y habilitaciones urbanas -->
     <h3 class="grupo">Planificación y habilitaciones urbanas</h3>
     <div class="grilla">
-      <article class="tarjeta" data-galeria="img/lotizacion-1.jpg,img/lotizacion-2.jpg,img/lotizacion-3.jpg,img/lotizacion-4.jpg,img/lotizacion-5.jpg">
+<article class="tarjeta" data-galeria="vid/v-lotizacion.mp4,img/lotizacion-1.jpg,img/lotizacion-2.jpg,img/lotizacion-3.jpg,img/lotizacion-4.jpg,img/lotizacion-5.jpg">
+        <span class="badge-video">▶ Video</span>
         <img src="img/lotizacion-1.jpg" alt="Render del ingreso a la lotización" loading="lazy">
         <h4>Lotización Villa Palmeras</h4>
-        <p class="dato">Habilitación urbana</p>
-        <p>Propuesta de lotización: trazado de vías, áreas verdes, equipamiento y modelado 3D del conjunto.</p>
-        <span class="ver">Ver 5 imágenes</span>
+        <p class="dato">Habilitación urbana · Diseño propio</p>
+        <p>Diseño de la lotización: trazado de vías, áreas verdes, equipamiento, modelado 3D y recorrido.</p>
+        <span class="ver">Ver recorrido y 5 imágenes</span>
       </article>
       <article class="tarjeta sin-imagen">
         <div class="placa">Planeamiento integral</div>
@@ -59,7 +60,28 @@
       </article>
     </div>
 
-    <!-- 4.2 Catastro: logros con cifras -->
+    <!-- 4.2 SIG: modelos 3D del territorio -->
+    <h3 class="grupo">SIG y modelos del territorio</h3>
+    <div class="grilla">
+      <article class="tarjeta" data-galeria="vid/v-relieve.mp4">
+        <span class="badge-video">▶ Video</span>
+        <img src="img/v-relieve.jpg" alt="Modelo 3D de relieve en ArcGIS" loading="lazy">
+        <h4>Relieve 3D</h4>
+        <p class="dato">ArcGIS · Modelo digital de elevación</p>
+        <p>Animación del relieve del territorio a partir de un modelo digital de elevación.</p>
+        <span class="ver">Ver recorrido</span>
+      </article>
+      <article class="tarjeta" data-galeria="vid/v-cuencas.mp4">
+        <span class="badge-video">▶ Video</span>
+        <img src="img/v-cuencas.jpg" alt="Modelo 3D de cuencas en ArcGIS" loading="lazy">
+        <h4>Cuencas 3D</h4>
+        <p class="dato">ArcGIS · Hidrografía</p>
+        <p>Animación 3D de la cuenca con su red hídrica y áreas delimitadas.</p>
+        <span class="ver">Ver recorrido</span>
+      </article>
+    </div>
+
+    <!-- 4.3 Catastro: logros con cifras -->
     <h3 class="grupo">Catastro</h3>
     <div class="logros">
       <div class="logro">
@@ -120,11 +142,12 @@
     <button class="visor-cerrar" aria-label="Cerrar">×</button>
     <button class="visor-flecha izq" aria-label="Anterior">‹</button>
     <img id="visor-img" src="" alt="">
+    <video id="visor-video" controls muted loop playsinline hidden></video>
     <button class="visor-flecha der" aria-label="Siguiente">›</button>
     <p id="visor-contador" class="visor-contador"></p>
   </div>
 
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>

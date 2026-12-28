@@ -28,6 +28,7 @@ if (document.getElementById('visor')) {
 const visor = document.getElementById('visor');        // el fondo oscuro
 const visorImg = document.getElementById('visor-img');  // la imagen grande
 const contador = document.getElementById('visor-contador');
+const visorVideo = document.getElementById('visor-video');  // reproductor para los recorridos
 
 let imagenes = [];  // lista de rutas del proyecto abierto
 let actual = 0;     // posición de la imagen que se está viendo
@@ -36,7 +37,13 @@ let actual = 0;     // posición de la imagen que se está viendo
 function mostrar(i) {
   // % hace que al pasar la última vuelva a la primera (y al revés)
   actual = (i + imagenes.length) % imagenes.length;
-  visorImg.src = imagenes[actual];
+  const ruta = imagenes[actual];
+  const esVideo = ruta.endsWith('.mp4');       // ¿el elemento es un video?
+  visorVideo.pause();
+  visorImg.hidden = esVideo;                    // muestra la imagen o el video, no ambos
+  visorVideo.hidden = !esVideo;
+  if (esVideo) { visorVideo.src = ruta; visorVideo.play(); }
+  else { visorImg.src = ruta; }
   contador.textContent = (actual + 1) + ' / ' + imagenes.length;
 }
 
@@ -50,7 +57,7 @@ document.querySelectorAll('.tarjeta[data-galeria]').forEach(function (tarjeta) {
 });
 
 // 2) Botones del visor
-function cerrar() { visor.hidden = true; }
+function cerrar() { visor.hidden = true; visorVideo.pause(); }
 document.querySelector('.visor-cerrar').addEventListener('click', cerrar);
 document.querySelector('.visor-flecha.izq').addEventListener('click', function () { mostrar(actual - 1); });
 document.querySelector('.visor-flecha.der').addEventListener('click', function () { mostrar(actual + 1); });
